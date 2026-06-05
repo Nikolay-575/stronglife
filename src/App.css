@@ -1,0 +1,553 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: #0a0a0a;
+  color: #f0f0f0;
+}
+
+/* Layout */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #111;
+}
+
+/* Три колонки */
+.section-col {
+  width: 20%;
+  background: #2c2c2c;  /* золотистый оттенок */
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.article-col {
+  width: 60%;
+  background: #1e3a8a; /* синий */
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.aside-col {
+  width: 20%;
+  background: #2b6b6b; /* бирюзовый */
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+/* Адаптив – мобильная версия */
+@media (max-width: 800px) {
+  .main-content {
+    flex-direction: column;
+  }
+  .section-col, .article-col, .aside-col {
+    width: 100%;
+  }
+}
+
+/* Header */
+.header {
+  background: #2e7d32;
+  padding: 0.8rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+.lang-switch {
+  background: #ff9800;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Footer */
+.footer {
+  background: #b71c1c;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Общие стили для страниц */
+h1, h2 {
+  margin-bottom: 1rem;
+}
+
+button, .book-btn {
+  background: #ff9800;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 400px;
+}
+
+input, select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.trainer-card {
+  background: #222;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  background: #444;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+/* Стили для карточек тренеров */
+.trainers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.trainer-card {
+  background: #1e1e1e;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.trainer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.trainer-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ff9800;
+  margin-bottom: 1rem;
+  background: #333;
+}
+
+.trainer-card h3 {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+  color: #ff9800;
+}
+
+.trainer-spec, .trainer-exp {
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+  color: #ccc;
+}
+
+.trainer-bio {
+  font-size: 0.85rem;
+  margin-top: 0.8rem;
+  color: #aaa;
+  line-height: 1.4;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 600px) {
+  .trainers-grid {
+    grid-template-columns: 1fr;
+  }
+  .trainer-photo {
+    max-width: 180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+/* Логотип и название клуба */
+.logo-area {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: white;
+  background: #ff9800;
+  padding: 0.2rem 0.8rem;
+  border-radius: 30px;
+  transition: background 0.2s;
+}
+
+.logo:hover {
+  background: #e68900;
+}
+
+.club-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff9800;
+}
+
+/* Улучшение карточек и текста */
+.section-col, .aside-col {
+  background: #1e1e1e;
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+.article-col {
+  background: #0a2a4a;
+}
+
+.tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.tag {
+  background: #ff9800;
+  color: #1e1e1e;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+/* Главная страница */
+.home-container {
+  text-align: center;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e3a8a, #0a2a4a);
+  border-radius: 24px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: 2.2rem;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #ff9800;
+  color: #1e1e1e;
+  padding: 0.7rem 1.5rem;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 1rem;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.feature {
+  background: #1e1e1e;
+  padding: 1.5rem;
+  border-radius: 20px;
+  transition: transform 0.2s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+}
+
+.promo-banner {
+  background: #ff9800;
+  color: #1e1e1e;
+  padding: 1rem;
+  border-radius: 40px;
+  font-weight: bold;
+}
+
+/* Расписание */
+.schedule-table-wrapper {
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #1e1e1e;
+  border-radius: 16px;
+}
+
+.schedule-table th, .schedule-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.schedule-table th {
+  background: #ff9800;
+  color: #1e1e1e;
+}
+
+.level-badge {
+  background: #2e7d32;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.note {
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  color: #aaa;
+}
+
+/* Карточки тренеров (уже есть, но добавим кнопку) */
+.trainer-book-btn {
+  display: block;
+  background: #ff9800;
+  color: #1e1e1e;
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+.trainer-social {
+  margin: 0.5rem 0;
+}
+
+/* Цены */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.price-card {
+  background: #1e1e1e;
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  transition: 0.2s;
+}
+
+.price-card.popular {
+  border: 2px solid #ff9800;
+  transform: scale(1.02);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  background: #ff9800;
+  padding: 0.2rem 1rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff9800;
+  margin: 1rem 0;
+}
+
+.price-btn, .download-btn {
+  background: #333;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.price-btn:hover, .download-btn:hover {
+  background: #ff9800;
+  color: #1e1e1e;
+}
+
+.pdf-download {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Контакты */
+.contacts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.contact-icon {
+  font-size: 1.8rem;
+}
+
+.map-placeholder {
+  flex: 2;
+  min-width: 300px;
+}
+
+.fake-map {
+  background: #2c2c2c;
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+/* Форма записи */
+.booking-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.booking-form {
+  background: #1e1e1e;
+  padding: 2rem;
+  border-radius: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-row input, .form-row select, textarea {
+  flex: 1;
+  padding: 0.7rem;
+  border-radius: 12px;
+  border: none;
+  background: #2c2c2c;
+  color: white;
+}
+
+.submit-btn {
+  background: #ff9800;
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 40px;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.success-message {
+  background: #2e7d32;
+  padding: 0.8rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.booking-note {
+  font-size: 0.8rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+  .form-row {
+    flex-direction: column;
+  }
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+  .price-card.popular {
+    transform: none;
+  }
+}
